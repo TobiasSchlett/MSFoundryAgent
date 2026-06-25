@@ -1,5 +1,5 @@
 table;gewerk;regelung;tarifvertrag;lohngruppe;betrag_euro_pro_stunde;region;gueltig_ab;gueltig_bis;ave_status;ave_datum;quelle_url;erfasst_am;erfasst_von
-milog;;;MiLoG;12.82;bundesweit;2025-01-01;;;;;;https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html;2025-06-01;
+milog;;;MiLoG;;12.82;bundesweit;2025-01-01;;;;https://www.bmas.de/DE/Arbeit/Arbeitsrecht/Mindestlohn/mindestlohn.html;2025-06-01;
 branchen;Bauhauptgewerbe;AEntG;TV Mindestlohn Bau;Lohngruppe 1 (Werker/Maschinenwerker);14.00;bundesweit;2025-04-01;;allgemeinverbindlich;2025-04-01;https://www.soka-bau.de;2025-06-01;seed
 branchen;Bauhauptgewerbe;AEntG;TV Mindestlohn Bau;Lohngruppe 2 (Fachwerker);15.70;West;2025-04-01;;allgemeinverbindlich;2025-04-01;https://www.soka-bau.de;2025-06-01;seed
 branchen;Bauhauptgewerbe;AEntG;TV Mindestlohn Bau;Lohngruppe 2 (Fachwerker);15.70;Berlin;2025-04-01;;allgemeinverbindlich;2025-04-01;https://www.soka-bau.de;2025-06-01;seed
