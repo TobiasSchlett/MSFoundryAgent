@@ -124,14 +124,14 @@ Der Orchestrator erhält den Phasen-Workflow-Prompt (aus `orchestrator.md`) und 
 | sozialkasse | Tarifverträge (VTV-Bau, RTV-Dach, VTV-Gerüstbau, RTV-Mal) | **File Search Vector Store** mit 4 Tarifvertragsdokumenten |
 | berufsgenossenschaft | DGUV-Branchenzuordnung | Bing Grounding (dguv.de, bg-bau.de) |
 | mindestlohn | AEntG-Mindestlohnverordnungen + Tarifverträge | **Mindestlohn-DB** (deterministische Werte) + Bing Grounding (Aktualitätsprüfung) |
-| auslandsbezug | Wissensquelle_Unterlagen_Einkauf_Ausland.pdf | **File Search Vector Store** + Bing Grounding |
+| auslandsbezug | Keine statischen Dokumente — reine Web-Recherche | Bing Grounding (dvka.de, zoll.de, BMF) |
 | bescheinigungen | Anlage 3 (GU-interne Vorlage) | **File Search Vector Store** (Anlage_3.pdf) |
 
 ### Vector-Store-Aufteilung
 
 Drei Vector Stores:
 1. **vs-tarifvertraege** — VTV-Bau, RTV-Dach, VTV-Gerüstbau, RTV-Mal (für sozialkasse-agent)
-2. **vs-compliance-vorlagen** — Anlage 3, Wissensquelle Ausland (für bescheinigungen-agent + auslandsbezug-agent)
+2. **vs-compliance-vorlagen** — Anlage 3 (für bescheinigungen-agent)
 3. **vs-mindestlohn-tarife** — Tarifvertragliche Mindestlohn-Abschnitte (für mindestlohn-agent, ergänzend zur DB)
 
 ## 4. Web-Recherche-Strategie
@@ -266,8 +266,7 @@ azure-agent/
 │       │   ├── vtv_geruestbau.md
 │       │   └── rtv_maler.md
 │       ├── compliance_vorlagen/
-│       │   ├── anlage_3.pdf
-│       │   └── wissensquelle_ausland.pdf
+│       │   └── anlage_3.pdf
 │       └── mindestlohn_tarife/
 │
 ├── src/
@@ -380,7 +379,7 @@ Begründung: Nähe zu Deutschland, Azure AI Services verfügbar, DSGVO-konform.
 |---|---|---|---|
 | E1 | **GPT-Modell** | GPT-4o vs. GPT-4.1 vs. GPT-4o-mini | GPT-4o — bestes Preis-Leistungs-Verhältnis für komplexe deutsche Rechtstexte |
 | E2 | **Mindestlohn-DB in Produktion** | SQLite (im Container) vs. Azure SQL vs. Cosmos DB | SQLite für MVP, Azure SQL für Produktion (relationale Daten, einfache Queries) |
-| E3 | **Wissensquelle Ausland PDF** | Hast du diese Datei? Sie wird im auslandsbezug-Skill referenziert, fehlt aber im Repo | Bitte nachliefern oder als "noch nicht migriert" markieren |
+| E3 | **Wissensquelle Ausland PDF** | ~~Entfernt — wird nicht benötigt~~ | Auslandsbezug-Skill arbeitet nur mit Web-Recherche |
 | E4 | **Agent_Praesentation.pdf** | Enthält 10 Testfälle aus dem PoC — Datei nicht lesbar im Repo. Kannst du die 10 Testfälle als Text liefern? | Brauche diese für TEST_CASES.md |
 | E5 | **Thread-Persistenz** | Sollen Chat-Verläufe gespeichert werden? | Ja — Azure AI Agent Service Threads sind per Default persistent. Für MVP reicht die eingebaute Thread-Storage. |
 | E6 | **Auth für API** | API Key vs. Azure AD Token vs. Keine (MVP) | Keine Auth für lokale Entwicklung, Azure AD für Produktion |
